@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_network_logs
+    description: "Cleaned and type-cast staging layer for raw cyber network logs."
+    columns:
+      - name: event_id
+        description: "Unique identifier for the network event."
+        tests:
+          - unique
+          - not_null
+
+      - name: login_status
+        description: "The result of the login attempt (SUCCESS or FAILED)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ 'SUCCESS', 'FAILED' ]

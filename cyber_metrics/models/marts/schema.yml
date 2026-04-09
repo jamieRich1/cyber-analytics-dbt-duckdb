@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fct_brute_force_warnings
+    description: "Flags brute force login attempts based on failure velocity."
+    columns:
+      - name: username
+        description: "The targeted user account."
+        data_tests:
+          - not_null
+      - name: threat_level
+        description: "Velocity-based threat classification."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['FIRST FAILURE', 'CRITICAL: BOT SPEED DETECTED', 'WARNING: SUSPICIOUS VELOCITY', 'INFO: NORMAL HUMAN SPEED']
+      - name: seconds_since_last_failure
+        description: "Seconds between this failure and the previous one for the same user and IP."

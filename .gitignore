@@ -1,0 +1,17 @@
+# Ignore dbt files
+target/
+dbt_packages/
+logs/
+
+# Ignore the Python virtual environment
+.venv/
+venv/
+
+# Ignore the DuckDB database file (we will create this soon)
+*.duckdb
+
+# Ignore PyCharm settings
+.idea/
+
+# Generated Data
+cyber_metrics/seeds/raw_network_logs.csv
